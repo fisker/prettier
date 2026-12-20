@@ -51,6 +51,17 @@
 <span>Placeholder</span>
 }
 
+@defer (on viewport({scrollMargin:'50px',
+threshold:[0,0.5,1]},)) {
+  <app-chart />
+} @placeholder {
+  <div>Chart placeholder</div>
+}
+
+@defer (hydrate on viewport({trigger:chart,threshold:0.5})) {
+  <app-chart />
+}
+
 
 @defer (on interaction; prefetch on hover) {
 <app-c3/>
